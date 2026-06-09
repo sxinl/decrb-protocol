@@ -1,0 +1,18 @@
+enclave {
+    trusted {
+        public int ecall_LoadTaskGraph([in, size=len] unsigned char* graphBytes, size_t len, [out] unsigned char* graphRootOut);
+        public int ecall_ExecuteStep(unsigned int stepIndex, [out] unsigned char* outHashOut);
+        public int ecall_ExecuteFull([out] unsigned char* outCommitOut, [out] unsigned char* tl1RootOut, [out] unsigned char* tl2RootOut);
+        public int ecall_GeneratePoTC([out] unsigned char* potcOut, size_t potcLen, [out] unsigned char* hReceiptOut);
+        public int ecall_GenerateOpening(unsigned int eventIndex, [out] unsigned char* openingOut, size_t openingLen);
+        public int ecall_GenerateLocalProof(unsigned int eventIndex, [out] unsigned char* proofOut, size_t proofLen);
+        public int ecall_SaveCheckpoint([in] unsigned char* ckpt, size_t ckptLen);
+        public int ecall_RestoreFromCheckpoint([in] unsigned char* ckpt, size_t ckptLen, [out] int* canRestoreOut);
+    };
+
+    untrusted {
+        void ocall_print_string([in, string] const char* str);
+        int ocall_send_to_network([in, size=len] unsigned char* data, size_t len);
+        int ocall_get_timestamp([out] unsigned long long* timestamp);
+    };
+};

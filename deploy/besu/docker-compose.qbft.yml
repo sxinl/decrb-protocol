@@ -1,0 +1,151 @@
+name: decrb-qbft
+
+x-validator: &validator
+  image: ${BESU_IMAGE:-hyperledger/besu:26.5.0}
+  restart: unless-stopped
+  networks: [consensus]
+  command:
+    - --genesis-file=/network/genesis.json
+    - --network-id=1337
+    - --sync-mode=FULL
+    - --data-path=/data
+    - --node-private-key-file=/keys/key
+    - --p2p-host=0.0.0.0
+    - --p2p-port=30303
+    - --host-allowlist=*
+    - --min-gas-price=0
+    - --metrics-enabled=true
+    - --metrics-host=0.0.0.0
+    - --metrics-port=9545
+
+services:
+  validator-1:
+    <<: *validator
+    volumes:
+      - ./networkFiles/genesis.json:/network/genesis.json:ro
+      - ./networkFiles/nodes/validator-1:/keys:ro
+      - validator-1-data:/data
+    ports:
+      - "30303:30303/tcp"
+      - "30303:30303/udp"
+      - "9545:9545"
+
+  validator-2:
+    <<: *validator
+    depends_on: [validator-1]
+    volumes:
+      - ./networkFiles/genesis.json:/network/genesis.json:ro
+      - ./networkFiles/nodes/validator-2:/keys:ro
+      - validator-2-data:/data
+    command:
+      - --genesis-file=/network/genesis.json
+      - --network-id=1337
+      - --sync-mode=FULL
+      - --data-path=/data
+      - --node-private-key-file=/keys/key
+      - --bootnodes=enode://${BESU_BOOTNODE_PUBLIC_KEY}@validator-1:30303
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --host-allowlist=*
+      - --min-gas-price=0
+      - --metrics-enabled=true
+      - --metrics-host=0.0.0.0
+      - --metrics-port=9545
+    ports:
+      - "30304:30303/tcp"
+      - "30304:30303/udp"
+      - "9546:9545"
+
+  validator-3:
+    <<: *validator
+    depends_on: [validator-1]
+    volumes:
+      - ./networkFiles/genesis.json:/network/genesis.json:ro
+      - ./networkFiles/nodes/validator-3:/keys:ro
+      - validator-3-data:/data
+    command:
+      - --genesis-file=/network/genesis.json
+      - --network-id=1337
+      - --sync-mode=FULL
+      - --data-path=/data
+      - --node-private-key-file=/keys/key
+      - --bootnodes=enode://${BESU_BOOTNODE_PUBLIC_KEY}@validator-1:30303
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --host-allowlist=*
+      - --min-gas-price=0
+      - --metrics-enabled=true
+      - --metrics-host=0.0.0.0
+      - --metrics-port=9545
+    ports:
+      - "30305:30303/tcp"
+      - "30305:30303/udp"
+      - "9547:9545"
+
+  validator-4:
+    <<: *validator
+    depends_on: [validator-1]
+    volumes:
+      - ./networkFiles/genesis.json:/network/genesis.json:ro
+      - ./networkFiles/nodes/validator-4:/keys:ro
+      - validator-4-data:/data
+    command:
+      - --genesis-file=/network/genesis.json
+      - --network-id=1337
+      - --sync-mode=FULL
+      - --data-path=/data
+      - --node-private-key-file=/keys/key
+      - --bootnodes=enode://${BESU_BOOTNODE_PUBLIC_KEY}@validator-1:30303
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --host-allowlist=*
+      - --min-gas-price=0
+      - --metrics-enabled=true
+      - --metrics-host=0.0.0.0
+      - --metrics-port=9545
+    ports:
+      - "30306:30303/tcp"
+      - "30306:30303/udp"
+      - "9548:9545"
+
+  rpc:
+    image: ${BESU_IMAGE:-hyperledger/besu:26.5.0}
+    restart: unless-stopped
+    depends_on: [validator-1]
+    networks: [consensus]
+    volumes:
+      - ./networkFiles/genesis.json:/network/genesis.json:ro
+      - rpc-data:/data
+    command:
+      - --genesis-file=/network/genesis.json
+      - --network-id=1337
+      - --sync-mode=FULL
+      - --data-path=/data
+      - --bootnodes=enode://${BESU_BOOTNODE_PUBLIC_KEY}@validator-1:30303
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --rpc-http-enabled=true
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,WEB3,QBFT,ADMIN,DEBUG,TXPOOL
+      - --rpc-http-cors-origins=*
+      - --host-allowlist=*
+      - --min-gas-price=0
+      - --metrics-enabled=true
+      - --metrics-host=0.0.0.0
+      - --metrics-port=9545
+    ports:
+      - "8545:8545"
+      - "30307:30303/tcp"
+      - "30307:30303/udp"
+      - "9549:9545"
+
+networks:
+  consensus:
+
+volumes:
+  validator-1-data:
+  validator-2-data:
+  validator-3-data:
+  validator-4-data:
+  rpc-data:

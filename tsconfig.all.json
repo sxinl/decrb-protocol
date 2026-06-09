@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false
+  },
+  "include": [
+    "packages/shared/src/**/*.ts",
+    "nodes/**/*.ts",
+    "scripts/**/*.ts",
+    "experiments/**/*.ts",
+    "tests/unit/**/*.ts",
+    "tests/e2e/**/*.ts"
+  ]
+}

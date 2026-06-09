@@ -1,0 +1,12 @@
+{
+  "registry": "0x10694C090aD90ac26006cC8C83b199d9a43eDf5F",
+  "verifier": "0x2cC157F9317Fd9Fdc98d4BfeE3cAf602e536bEB5",
+  "attestation": "0x0000000000000000000000000000000000000000",
+  "localProofVerifier": "0x0000000000000000000000000000000000000000",
+  "secureMode": false,
+  "payment": "0x110C191755A6e8221458ADC616b0cf091aA1eD21",
+  "task": "0x2e317Be01dB362Fa8375a5B9331AAAcb22dcc42F",
+  "audit": "0x5573a493E929a8Cac76C883C4f467a90DD58e7A8",
+  "chainId": 1337,
+  "deployBlock": 9
+}

@@ -1,0 +1,13 @@
+node_modules/
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+shared/build*/
+secure/ratls/build/
+secure/ratls/runtime/
+deploy/besu/networkFiles/
+deploy/besu/.env
+config/secure/
+experiments/results/
+runtime-data/
+.env

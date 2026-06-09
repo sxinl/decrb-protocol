@@ -1,0 +1,39 @@
+libos.entrypoint = "/decrb/bin/decrb-ratls-proxy"
+
+loader.log_level = "warning"
+loader.env.LD_LIBRARY_PATH = "/lib:{{ arch_libdir }}:/usr/lib"
+loader.env.RA_TLS_MRENCLAVE = "{{ peer_mrenclave }}"
+loader.env.RA_TLS_MRSIGNER = "{{ peer_mrsigner }}"
+loader.env.RA_TLS_ISV_PROD_ID = "{{ peer_isv_prod_id }}"
+loader.env.RA_TLS_ISV_SVN = "{{ peer_isv_svn }}"
+loader.argv = [
+  "/decrb/bin/decrb-ratls-proxy",
+  "{{ mode }}",
+  "--listen",
+  "{{ listen_endpoint }}",
+  "{{ remote_flag }}",
+  "{{ remote_endpoint }}",
+]
+loader.pal_internal_mem_size = "128M"
+
+fs.mounts = [
+  { path = "/lib", uri = "file:{{ gramine.runtimedir() }}" },
+  { path = "{{ arch_libdir }}", uri = "file:{{ arch_libdir }}" },
+  { path = "/usr/lib", uri = "file:/usr/lib" },
+  { path = "/decrb/bin", uri = "file:{{ decrb_bin_dir }}" },
+]
+
+sys.enable_sigterm_injection = true
+
+sgx.enclave_size = "512M"
+sgx.max_threads = 64
+sgx.remote_attestation = "dcap"
+sgx.debug = false
+
+sgx.trusted_files = [
+  "file:{{ gramine.libos }}",
+  "file:{{ gramine.runtimedir() }}/",
+  "file:{{ arch_libdir }}/",
+  "file:/usr/lib/",
+  "file:{{ decrb_bin_dir }}/decrb-ratls-proxy",
+]

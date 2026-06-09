@@ -1,0 +1,10 @@
+{
+  "profile": "lite",
+  "minRveSigners": 3,
+  "minAuditors": 3,
+  "qL1": 2,
+  "qL2": 0,
+  "qCritical": 0,
+  "requiresTee": true,
+  "requiresLocalProofVerifier": false
+}

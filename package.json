@@ -1,0 +1,58 @@
+{
+  "name": "decrb-protocol",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "contracts",
+    "packages/*",
+    "nodes/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "tsc --project tsconfig.all.json",
+    "typecheck:secure": "tsc --project tsconfig.secure.json",
+    "test": "npm run test:algorithms && npm run test:simulation",
+    "test:algorithms": "tsx --test tests/unit/crypto-merkle-erasure.test.ts tests/unit/rdt-trace.test.ts",
+    "test:simulation": "tsx --test tests/e2e/protocol-flow.test.ts",
+    "contracts:compile": "npm --workspace contracts run compile",
+    "contracts:test": "npm --workspace contracts test",
+    "contracts:deploy": "npm --workspace contracts run deploy:geth",
+    "contracts:deploy:secure": "npm --workspace contracts run deploy:secure",
+    "network:generate": "tsx scripts/generate-network.ts",
+    "network:up": "docker compose --env-file config/generated.env up -d geth-sealer1 geth-sealer2 geth-sealer3",
+    "network:down": "docker compose down -v",
+    "network:qbft:generate": "powershell -ExecutionPolicy Bypass -File deploy/besu/generate-network.ps1",
+    "network:qbft:up": "docker compose --env-file deploy/besu/.env -f deploy/besu/docker-compose.qbft.yml up -d",
+    "network:qbft:down": "docker compose -f deploy/besu/docker-compose.qbft.yml down",
+    "bootstrap": "tsx scripts/bootstrap.ts",
+    "secure:register": "tsx scripts/register-secure-entity.ts",
+    "admin": "tsx scripts/protocol-admin.ts",
+    "controller": "tsx scripts/protocol-controller.ts",
+    "lab": "tsx scripts/local-lab.ts",
+    "preflight": "tsx scripts/preflight.ts",
+    "profile:show": "tsx scripts/show-profile.ts",
+    "start:provider": "tsx nodes/resource-provider/src/main.ts",
+    "start:rve": "tsx nodes/rve/src/main.ts",
+    "start:rve-coordinator": "tsx nodes/rve-coordinator/src/main.ts",
+    "start:tee": "tsx nodes/tee-e/src/main.ts",
+    "start:auditor": "tsx nodes/audit-verifier/src/main.ts",
+    "requester": "tsx nodes/requester/src/main.ts",
+    "shared:configure": "cmake -S shared -B shared/build -DCMAKE_BUILD_TYPE=Release -DDECRB_ALLOW_INSECURE_TEST_BACKEND=ON",
+    "shared:configure:secure": "cmake -S shared -B shared/build-secure -DCMAKE_BUILD_TYPE=Release -DDECRB_ENABLE_MCL=ON -DDECRB_ALLOW_INSECURE_TEST_BACKEND=OFF",
+    "shared:build": "cmake --build shared/build --config Release",
+    "bls:keygen": "tsx scripts/generate-bls-keys.ts",
+    "metrics:chain": "tsx experiments/collect-chain-metrics.ts",
+    "demo": "tsx tests/e2e/local-demo.ts"
+  },
+  "engines": {
+    "node": ">=20.14"
+  },
+  "devDependencies": {
+    "ethers": "^6.13.4",
+    "tsx": "^4.20.6"
+  },
+  "overrides": {
+    "ws": "8.21.0"
+  }
+}

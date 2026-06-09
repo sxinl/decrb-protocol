@@ -1,0 +1,64 @@
+{
+  "config": {
+    "chainId": 1337,
+    "homesteadBlock": 0,
+    "eip150Block": 0,
+    "eip155Block": 0,
+    "eip158Block": 0,
+    "byzantiumBlock": 0,
+    "constantinopleBlock": 0,
+    "petersburgBlock": 0,
+    "istanbulBlock": 0,
+    "berlinBlock": 0,
+    "londonBlock": 0,
+    "clique": {
+      "period": 1,
+      "epoch": 30000
+    }
+  },
+  "nonce": "0x0",
+  "timestamp": "0x0",
+  "extraData": "0x00000000000000000000000000000000000000000000000000000000000000004faf28de24ca9215a72076e1931b09a995ea535eebca0bceb12d9be229fd98f4ac9c11f437b563688a25f00be71b10018a3e43044d7a39f39a51988a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "gasLimit": "0x1c9c380",
+  "difficulty": "0x1",
+  "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "coinbase": "0x0000000000000000000000000000000000000000",
+  "alloc": {
+    "0x4FAF28DE24cA9215a72076e1931B09a995eA535E": {
+      "balance": "0x3635C9ADC5DEA00000"
+    },
+    "0xEbCA0BCEB12d9Be229fd98F4ac9c11f437B56368": {
+      "balance": "0x3635C9ADC5DEA00000"
+    },
+    "0x8A25F00bE71B10018a3e43044D7A39F39a51988a": {
+      "balance": "0x3635C9ADC5DEA00000"
+    },
+    "0xb3961f047Bb11C66996070832E3010339645064C": {
+      "balance": "0x3635C9ADC5DEA00000"
+    },
+    "0x20be1dd99eed2e3da3d5a42b8EC09102165075C3": {
+      "balance": "0x3635C9ADC5DEA00000"
+    },
+    "0x178848f980681e2483D7F6f0d1244483c1ABb878": {
+      "balance": "0x3635C9ADC5DEA00000"
+    },
+    "0x5DE28f5aDB98134e7E9fbaDa2f4C4Dd1BDD47678": {
+      "balance": "0x3635C9ADC5DEA00000"
+    },
+    "0x91c75820cB25e82a8C3947529C15581854170b35": {
+      "balance": "0x3635C9ADC5DEA00000"
+    },
+    "0x3889942d48f3FD48E0d2e1e087E80FdA0B7DE4fc": {
+      "balance": "0x3635C9ADC5DEA00000"
+    },
+    "0x45C248d24AeDa94AB0a544B65d825787f98f20C6": {
+      "balance": "0x3635C9ADC5DEA00000"
+    },
+    "0x18ca5b9668f38ac1E23A7c3D97eE03dfE332743c": {
+      "balance": "0x3635C9ADC5DEA00000"
+    },
+    "0x573E4Ff06A7965D3E85D5f674Dae29c9a1B5d599": {
+      "balance": "0x3635C9ADC5DEA00000"
+    }
+  }
+}

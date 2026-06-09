@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "digest",
+      "op": "Hash",
+      "inputs": ["input"],
+      "critical": true
+    },
+    {
+      "id": "result",
+      "op": "Concat",
+      "inputs": ["digest", "input"],
+      "critical": false
+    }
+  ],
+  "outputs": ["result"]
+}

@@ -1,0 +1,64 @@
+{
+  "accounts": [
+    {
+      "role": "sealer1",
+      "privateKey": "0xdfe5c4121f3e1813c39429441a62a321a145ca44c9f7e6bdd88d0ef668db9a2f",
+      "address": "0x4FAF28DE24cA9215a72076e1931B09a995eA535E"
+    },
+    {
+      "role": "sealer2",
+      "privateKey": "0x42c944738f6e30debf0b190def663c02a8d5c7311ac2ef015664b5bfffd6e5de",
+      "address": "0xEbCA0BCEB12d9Be229fd98F4ac9c11f437B56368"
+    },
+    {
+      "role": "sealer3",
+      "privateKey": "0x59a9070cf9bc1e7697c1331dd2aa516be20e8db9c603018662a5937c0dd7ab1d",
+      "address": "0x8A25F00bE71B10018a3e43044D7A39F39a51988a"
+    },
+    {
+      "role": "deployer",
+      "privateKey": "0x276216eae9b9ac36f7a7db592952cf4e6b86f53df2ec95b6d9b76996c5d19fe1",
+      "address": "0xb3961f047Bb11C66996070832E3010339645064C"
+    },
+    {
+      "role": "requester",
+      "privateKey": "0x3e11d507673363439f7c74300aeb5216a6b643fdfaba07b381bb9a6121c2d0f8",
+      "address": "0x20be1dd99eed2e3da3d5a42b8EC09102165075C3"
+    },
+    {
+      "role": "tee",
+      "privateKey": "0x7f342a365b989e98235721e89ebbdd3deb1b4314191077a6b859e9d3ea41cda1",
+      "address": "0x178848f980681e2483D7F6f0d1244483c1ABb878"
+    },
+    {
+      "role": "rve0",
+      "privateKey": "0xf72521179fb4b1809780e404a9784aa952a19fee2c41021f31303e3acc085bd9",
+      "address": "0x5DE28f5aDB98134e7E9fbaDa2f4C4Dd1BDD47678"
+    },
+    {
+      "role": "rve1",
+      "privateKey": "0xdc373b7594c4193e6557bde5722615c28d00ea663d4d0d567dcbded50873c349",
+      "address": "0x91c75820cB25e82a8C3947529C15581854170b35"
+    },
+    {
+      "role": "rve2",
+      "privateKey": "0xe0af82662b187f27df40aefb59d05726aa4aadceaed11550e63a5ff718d53c2e",
+      "address": "0x3889942d48f3FD48E0d2e1e087E80FdA0B7DE4fc"
+    },
+    {
+      "role": "auditor0",
+      "privateKey": "0x6f6c0526c35118d33ca30a2efe2a648b1aa6fa0e1fd28a6b8773fddac537bc32",
+      "address": "0x45C248d24AeDa94AB0a544B65d825787f98f20C6"
+    },
+    {
+      "role": "auditor1",
+      "privateKey": "0x32dc2ac8d416fa32d095cd4cf957683feb0048dd8ad62897d0ababc74448bd56",
+      "address": "0x18ca5b9668f38ac1E23A7c3D97eE03dfE332743c"
+    },
+    {
+      "role": "auditor2",
+      "privateKey": "0x8fde00123ef195013d7a513398087e0c83a194900f6d932ae7aab078dbce97ce",
+      "address": "0x573E4Ff06A7965D3E85D5f674Dae29c9a1B5d599"
+    }
+  ]
+}

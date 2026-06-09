@@ -1,0 +1,12 @@
+{
+  "name": "@decrb/resource-provider",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "decrb-resource-provider": "./src/main.ts"
+  },
+  "dependencies": {
+    "@decrb/shared": "2.0.0"
+  }
+}

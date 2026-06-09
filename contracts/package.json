@@ -1,0 +1,23 @@
+{
+  "name": "@decrb/contracts",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:geth": "hardhat run scripts/deploy.ts --network geth-poa",
+    "deploy:secure": "hardhat run scripts/deploy.ts --network besu-qbft",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.11",
+    "@typechain/ethers-v6": "^0.5.1",
+    "@typechain/hardhat": "^9.1.0",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.4",
+    "hardhat": "^2.22.19",
+    "typescript": "^5.6.3"
+  }
+}

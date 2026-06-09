@@ -1,0 +1,15 @@
+{
+  "name": "@decrb/shared",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "tsx --test ../../tests/unit/crypto-merkle-erasure.test.ts ../../tests/unit/rdt-trace.test.ts"
+  },
+  "dependencies": {
+    "ethers": "^6.13.4"
+  }
+}

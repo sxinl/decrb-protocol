@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false
+  },
+  "include": [
+    "packages/shared/src/**/*.ts",
+    "nodes/common/src/**/*.ts",
+    "nodes/rve/src/**/*.ts",
+    "nodes/rve-coordinator/src/**/*.ts",
+    "nodes/tee-e/src/**/*.ts",
+    "experiments/**/*.ts",
+    "scripts/generate-bls-keys.ts"
+  ]
+}

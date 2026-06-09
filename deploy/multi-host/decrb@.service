@@ -1,0 +1,20 @@
+[Unit]
+Description=DEC-RB protocol role %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=decrb
+Group=decrb
+WorkingDirectory=/opt/decrb
+EnvironmentFile=/etc/decrb/%i.env
+ExecStart=/opt/decrb/deploy/multi-host/run-role.sh %i
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
